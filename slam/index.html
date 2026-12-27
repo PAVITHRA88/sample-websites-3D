@@ -202,9 +202,16 @@
       video.addEventListener('ended', finish);
       video.addEventListener('error', finish);
       document.getElementById('introSkip').addEventListener('click', finish);
-      setTimeout(finish, 9000);
+      setTimeout(finish, 12000);
       var p = video.play();
-      if (p && p.catch) p.catch(function () { setTimeout(finish, 600); });
+      if (p && p.catch) p.catch(function () {
+        var tap = document.createElement('button');
+        tap.type = 'button';
+        tap.textContent = 'Tap to Play';
+        tap.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(212,175,106,.8);color:#D4AF6A;background:rgba(0,0,0,.55);border-radius:9999px;padding:14px 30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;';
+        tap.addEventListener('click', function () { tap.remove(); video.play(); });
+        overlay.appendChild(tap);
+      });
     })();
   </script>
 
