@@ -184,6 +184,45 @@
   </style>
 </head>
 <body class="antialiased selection:bg-[#D4AF6A] selection:text-[#0A0A0C]">
+  <!-- ==================== 1. INTRO OVERLAY ==================== -->
+  <div id="introOverlay" role="dialog" aria-label="Welcome to SLAM Studio">
+    <div class="text-center px-6">
+      <div class="font-serif-display text-6xl sm:text-7xl tracking-[0.28em] font-semibold text-white pl-[0.28em]">
+        S<span id="introLogoL">L</span>AM
+      </div>
+      <div class="mt-2 text-[10px] sm:text-xs tracking-[0.34em] uppercase text-white/75 font-medium pl-[0.34em]">
+        LIFESTYLE AND FITNESS STUDIO
+      </div>
+      <div class="mx-auto mt-6 mb-5 h-px w-16 bg-[#D4AF6A]/65"></div>
+      <div class="text-[11px] tracking-[0.26em] uppercase text-[#D4AF6A]/90 mb-9">
+        Tamil Nadu's Premier Unisex Studio
+      </div>
+      <button
+        id="enterStudioBtn"
+        type="button"
+        class="rounded-full bg-[#D4AF6A] px-10 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#0A0A0C] shadow-xl shadow-black/50 cursor-pointer"
+      >
+        Enter Studio
+      </button>
+    </div>
+  </div>
+
+  <!-- Standalone intro unlock script -->
+  <script>
+    (function () {
+      var introUnlocked = false;
+      function unlockIntro() {
+        if (introUnlocked) return;
+        introUnlocked = true;
+        var logoL = document.getElementById('introLogoL');
+        var btn = document.getElementById('enterStudioBtn');
+        if (logoL) logoL.classList.add('red-active');
+        if (btn) btn.classList.add('enabled');
+      }
+      setTimeout(unlockIntro, 2000);
+    })();
+  </script>
+
   <!-- ==================== 2. THREE.JS 3D BARBELL BACKGROUND ==================== -->
   <canvas id="bgThreeCanvas" aria-hidden="true"></canvas>
 
@@ -712,7 +751,7 @@
 
       /* ---------- INTRO OVERLAY DISMISS ---------- */
       var enterBtn = document.getElementById('enterStudioBtn');
-      var introOverlay = document.getElementById('introVideoOverlay');
+      var introOverlay = document.getElementById('introOverlay');
       if (enterBtn && introOverlay) {
         enterBtn.addEventListener('click', function () {
           ensureAudio();
