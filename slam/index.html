@@ -445,8 +445,9 @@
         </div>
 
         <!-- Rating Badge Header (Clean — No Upload Button) -->
-        <div class="mt-6 flex items-center justify-between">
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
           <div id="studioRatingBadge" class="text-sm font-medium text-[#141416]/85"></div>
+          <div id="studioSocialLinks" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Gallery Grid -->
@@ -567,6 +568,15 @@
       </div>
       <div class="mt-4 text-sm text-white/65">
         Chennai &bull; Trichy &bull; Coimbatore &bull; Karur
+      </div>
+      <div class="mt-6 text-[11px] tracking-[0.24em] uppercase text-[#D4AF6A]">Follow SLAM</div>
+      <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs">
+        <a href="https://www.instagram.com/slamfitnessstudio" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Instagram · @slamfitnessstudio (Official)</a>
+        <a href="https://www.instagram.com/slam_karur" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Karur · @slam_karur</a>
+        <a href="https://www.instagram.com/slam.kknagar.trichy" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Trichy · @slam.kknagar.trichy</a>
+        <a href="https://www.instagram.com/slamsaibabacolony" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Coimbatore · @slamsaibabacolony</a>
+        <a href="https://www.instagram.com/slam.annanagarwest" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Chennai · @slam.annanagarwest</a>
+        <a href="https://www.facebook.com/407395802457763/" target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 text-white/80 hover:border-[#D4AF6A] hover:text-[#D4AF6A]">Facebook · SLAM Karur</a>
       </div>
       <div class="mt-7">
         <button
@@ -927,6 +937,33 @@
         { name: 'Divya S.', district: 'Coimbatore', rating: '4.9 ★', text: 'Saibaba Colony cardio bay facing the windows makes morning sessions genuinely enjoyable. InBody tracking keeps me accountable.' }
       ];
 
+
+      var SOCIALS = {
+        Chennai: [
+          { label: 'Instagram · @slamfitnessstudio (Official)', url: 'https://www.instagram.com/slamfitnessstudio' },
+          { label: '@slam.annanagarwest', url: 'https://www.instagram.com/slam.annanagarwest' },
+          { label: '@slam.annanagareast', url: 'https://www.instagram.com/slam.annanagareast' },
+          { label: '@slam.palavakkam', url: 'https://www.instagram.com/slam.palavakkam' },
+          { label: 'Facebook · SLAM Chennai', url: 'https://www.facebook.com/1362561833873234/' }
+        ],
+        Trichy: [
+          { label: 'Instagram · @slam.kknagar.trichy', url: 'https://www.instagram.com/slam.kknagar.trichy' },
+          { label: '@slam.thillainagar', url: 'https://www.instagram.com/slam.thillainagar' },
+          { label: '@slam.kattur', url: 'https://www.instagram.com/slam.kattur' },
+          { label: '@slam.srirangam', url: 'https://www.instagram.com/slam.srirangam' }
+        ],
+        Coimbatore: [
+          { label: 'Instagram · @slamsaibabacolony', url: 'https://www.instagram.com/slamsaibabacolony' },
+          { label: '@slam.vadavalli', url: 'https://www.instagram.com/slam.vadavalli' },
+          { label: '@slam.nanjundapuram', url: 'https://www.instagram.com/slam.nanjundapuram' },
+          { label: 'Facebook · SLAM Coimbatore', url: 'https://www.facebook.com/100793295452144/' }
+        ],
+        Karur: [
+          { label: 'Instagram · @slam_karur', url: 'https://www.instagram.com/slam_karur' },
+          { label: 'Facebook · SLAM Karur', url: 'https://www.facebook.com/407395802457763/' },
+          { label: 'Official · @slamfitnessstudio', url: 'https://www.instagram.com/slamfitnessstudio' }
+        ]
+      };
       var activeDistrict = 'Chennai';
       var activeTab = 'gallery';
       var activeReviewFilter = 'All';
@@ -948,6 +985,12 @@
         var data = DISTRICTS[activeDistrict];
         var badge = document.getElementById('studioRatingBadge');
         if (badge) badge.textContent = data.rating;
+        var socialBox = document.getElementById('studioSocialLinks');
+        if (socialBox) {
+          socialBox.innerHTML = (SOCIALS[activeDistrict] || []).map(function (l) {
+            return '<a href="' + l.url + '" target="_blank" rel="noopener" class="rounded-full border border-black/20 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-[#141416] hover:border-[#9C7B3B] hover:text-[#9C7B3B] transition-colors">' + l.label + ' &#8599;</a>';
+          }).join('');
+        }
 
         var gGrid = document.getElementById('studioGalleryGrid');
         var bGrid = document.getElementById('studioBranchesGrid');
