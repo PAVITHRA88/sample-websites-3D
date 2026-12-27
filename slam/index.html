@@ -66,8 +66,8 @@
     }
 
     #enterStudioBtn {
-      opacity: 0.35;
-      pointer-events: none;
+      opacity: 1;
+      pointer-events: auto;
       transition: opacity 0.5s ease, transform 0.25s ease, background-color 0.25s ease;
       animation: unlockEnterBtn 2.6s ease forwards;
     }
@@ -200,6 +200,7 @@
       <button
         id="enterStudioBtn"
         type="button"
+        onclick="document.getElementById('introOverlay').classList.add('hidden-overlay')"
         class="rounded-full bg-[#D4AF6A] px-10 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#0A0A0C] shadow-xl shadow-black/50 cursor-pointer"
       >
         Enter Studio
