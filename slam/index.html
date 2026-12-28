@@ -260,6 +260,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
           </svg>
         </button>
+        <a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         <button
           type="button"
           data-open-booking
@@ -569,7 +570,7 @@
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E5C98E"><span style="border:1px solid #D4AF6A;border-radius:9999px;padding:7px 14px">Chennai 4.8★ · 396+ Google reviews</span><span style="border:1px solid #D4AF6A;border-radius:9999px;padding:7px 14px">Coimbatore 4.6★ · 417+ reviews</span><span style="border:1px solid #D4AF6A;border-radius:9999px;padding:7px 14px">Trichy 4.7★ · 214+ ratings</span></div>
-        <div id="reviewsGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="reviewsGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div><div style="width:120px;height:6px;margin:14px auto 0;background:rgba(255,255,255,.1);border-radius:9999px;position:relative"><div id="reviewsDot" style="position:absolute;left:0;top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D98B,#D4AF6A 45%,#DC2626);transition:left .2s"></div></div><script>document.addEventListener("DOMContentLoaded",function(){var g=document.getElementById("reviewsGrid"),d=document.getElementById("reviewsDot");if(g&&d)g.addEventListener("scroll",function(){var m=g.scrollWidth-g.clientWidth;d.style.left=(m>0?(g.scrollLeft/m)*106:0)+"px";});});</script>
       </div>
     </section>
 
@@ -1330,10 +1331,10 @@ function memberLogin(){var u=document.getElementById('loginUser').value.trim();i
     })();
   </script>
 <style>
-#reviewsGrid{scrollbar-width:thin;scrollbar-color:#D4AF6A transparent}
-#reviewsGrid::-webkit-scrollbar{height:14px}#reviewsGrid::-webkit-scrollbar-button{display:none;width:0;height:0}
-#reviewsGrid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:9999px}
-#reviewsGrid::-webkit-scrollbar-thumb{background:radial-gradient(circle at 35% 35%,#F5D98B,#D4AF6A 45%,#DC2626);border-radius:9999px;border:3px solid #0A0A0C}
+#reviewsGrid{scrollbar-width:none}#reviewsGrid::-webkit-scrollbar{display:none!important;height:0;width:0}
+
+
+
 </style>
 </body>
 </html>
