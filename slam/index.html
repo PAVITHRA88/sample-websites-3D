@@ -1281,5 +1281,11 @@
       if(rg){setInterval(function(){rg.scrollBy({left:rg.clientWidth*.85,behavior:'smooth'});if(rg.scrollLeft+rg.clientWidth>=rg.scrollWidth-10)setTimeout(function(){rg.scrollTo({left:0,behavior:'smooth'})},600)},1800)}
     })();
   </script>
+<style>
+#reviewsGrid{scrollbar-width:thin;scrollbar-color:#D4AF6A transparent}
+#reviewsGrid::-webkit-scrollbar{height:4px}
+#reviewsGrid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:9999px}
+#reviewsGrid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#DC2626,#D4AF6A);border-radius:9999px}
+</style>
 </body>
 </html>
