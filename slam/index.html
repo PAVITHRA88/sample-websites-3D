@@ -412,19 +412,19 @@
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div class="rounded-2xl border border-white/10 bg-[#121216] p-6">
-            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="4" data-suffix="">4</div>
+            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="4" data-suffix="">0</div>
             <div class="mt-2 text-xs tracking-[0.18em] uppercase text-white/60">District Hubs</div>
           </div>
           <div class="rounded-2xl border border-white/10 bg-[#121216] p-6">
-            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="25" data-suffix="+">25+</div>
+            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="25" data-suffix="+">0</div>
             <div class="mt-2 text-xs tracking-[0.18em] uppercase text-white/60">Tamil Nadu Studios</div>
           </div>
           <div class="rounded-2xl border border-white/10 bg-[#121216] p-6">
-            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="15000" data-suffix="+">15,000+</div>
+            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="15000" data-suffix="+">0</div>
             <div class="mt-2 text-xs tracking-[0.18em] uppercase text-white/60">Active Members</div>
           </div>
           <div class="rounded-2xl border border-white/10 bg-[#121216] p-6">
-            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="4.9" data-decimals="1" data-suffix="&#9733;">4.9★</div>
+            <div class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#D4AF6A] stat-counter" data-target="4.9" data-decimals="1" data-suffix="&#9733;">0</div>
             <div class="mt-2 text-xs tracking-[0.18em] uppercase text-white/60">Average Rating</div>
           </div>
         </div>
@@ -841,7 +841,7 @@
           var target = parseFloat(el.getAttribute('data-target') || '0');
           var suffix = el.getAttribute('data-suffix') || '';
           var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-          var steps = 38;
+          var steps = 60;
           var current = 0;
           var inc = target / steps;
           var timer = setInterval(function () {
@@ -851,7 +851,7 @@
               clearInterval(timer);
             }
             el.textContent = (decimals ? current.toFixed(decimals) : Math.floor(current).toLocaleString('en-IN')) + suffix;
-          }, 26);
+          }, 30);
         });
       }
 
