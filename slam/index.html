@@ -576,19 +576,6 @@
 
   </main>
 
-<section class="relative z-10 py-16 px-4" style="background:#0A0A0C">
- <div class="mx-auto max-w-5xl">
-  <div class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Meet Your Trainers</div>
-  <h2 class="font-serif-display text-4xl sm:text-5xl text-white mt-2">Transparent PT pricing. <span style="color:#D4AF6A;font-style:italic">No hidden deals.</span></h2>
-  <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:10px">Every session, every rupee — shown openly. Payment only to SLAM's official account, never to a trainer personally. <i>Sample trainer data</i></div>
-  <div id="trainerList" style="margin-top:28px;display:flex;flex-direction:column;gap:16px"></div>
- </div>
-</section>
-<script>
-var TRAINERS=[{n:'Vikram',d:'Chennai',e:'12 years · Strength & Conditioning',r:4.9,p:'₹750 / session'},{n:'Arjun',d:'Karur',e:'8 years · Strength & Fat Loss',r:4.8,p:'₹583 / session'},{n:'Karthik',d:'Trichy',e:'10 years · Bodybuilding',r:4.7,p:'₹667 / session'},{n:'Ananya',d:'Coimbatore',e:'7 years · Functional & HIIT',r:4.6,p:'₹625 / session'},{n:'Meera',d:'Karur',e:'6 years · Yoga & Mobility',r:4.5,p:'₹583 / session'}];
-function renderTrainers(dist){var list=TRAINERS.slice().sort(function(a,b){return b.r-a.r});document.getElementById('trainerList').innerHTML=list.map(function(t){return '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:20px;color:#fff"><div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#D4AF6A);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none">'+t.n[0]+'</div><div style="flex:1;min-width:180px"><div style="font-size:20px;font-weight:700">'+t.n+' <span style="font-size:12px;color:#D4AF6A">· '+t.d+'</span></div><div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">'+t.e+'</div><div style="font-size:13px;color:#D4AF6A;margin-top:4px">★ '+t.r+' member rating</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:700;color:#D4AF6A">'+t.p+'</div><button onclick="this.textContent=\'✓ Request Sent\'" style="margin-top:10px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:10px 26px;font-weight:700;cursor:pointer">Book Trainer</button></div></div>'}).join('')}
-renderTrainers();
-</script>
 <section class="relative z-10 py-16 px-4" style="background:#070709">
  <div class="mx-auto max-w-5xl">
   <div class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">What's Possible Next</div>
@@ -609,6 +596,19 @@ renderTrainers();
   <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:16px">Shown with sample data. Live integration depends on your existing fingerprint device and software — we will verify with your team before promising.</div>
  </div>
 </section>
+<section class="relative z-10 py-16 px-4" style="background:#0A0A0C">
+ <div class="mx-auto max-w-5xl">
+  <div class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Meet Your Trainers</div>
+  <h2 class="font-serif-display text-4xl sm:text-5xl text-white mt-2">Transparent PT pricing. <span style="color:#D4AF6A;font-style:italic">No hidden deals.</span></h2>
+  <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:10px">Every session, every rupee — shown openly. Payment only to SLAM's official account, never to a trainer personally. <i>Sample trainer data</i></div>
+  <div id="trainerList" style="margin-top:28px;display:flex;flex-direction:column;gap:16px"></div>
+ </div>
+</section>
+<script>
+var TRAINERS=[{n:'Vikram',d:'Chennai',e:'12 years · Strength & Conditioning',r:4.9,p:'₹750 / session'},{n:'Arjun',d:'Karur',e:'8 years · Strength & Fat Loss',r:4.8,p:'₹583 / session'},{n:'Karthik',d:'Trichy',e:'10 years · Bodybuilding',r:4.7,p:'₹667 / session'},{n:'Ananya',d:'Coimbatore',e:'7 years · Functional & HIIT',r:4.6,p:'₹625 / session'},{n:'Meera',d:'Karur',e:'6 years · Yoga & Mobility',r:4.5,p:'₹583 / session'}];
+function renderTrainers(dist){var list=TRAINERS.slice().sort(function(a,b){return b.r-a.r});document.getElementById('trainerList').innerHTML=list.map(function(t){return '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:20px;color:#fff"><div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#D4AF6A);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none">'+t.n[0]+'</div><div style="flex:1;min-width:180px"><div style="font-size:20px;font-weight:700">'+t.n+' <span style="font-size:12px;color:#D4AF6A">· '+t.d+'</span></div><div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">'+t.e+'</div><div style="font-size:13px;color:#D4AF6A;margin-top:4px">★ '+t.r+' member rating</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:700;color:#D4AF6A">'+t.p+'</div><button onclick="this.textContent=\'✓ Request Sent\'" style="margin-top:10px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:10px 26px;font-weight:700;cursor:pointer">Book Trainer</button></div></div>'}).join('')}
+renderTrainers();
+</script>
 <section id="memberLogin" class="relative z-10 py-16 px-4" style="background:linear-gradient(180deg,#070709,#0E0E12)">
  <div class="mx-auto max-w-5xl">
   <div id="memberKicker" class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Already a member?</div>
