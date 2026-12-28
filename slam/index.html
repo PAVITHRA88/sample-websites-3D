@@ -628,6 +628,10 @@
         <button onclick="playRecording()" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">▶ Today's Workout Recording</button>
         <span style="font-size:12px;color:rgba(255,255,255,.65)">Missed the live class? Today's recording stays available for the next 24 hours.</span>
       </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">BOOK A CLASS</div><div style="margin-top:14px;font-size:14px;line-height:2.2">Zumba · Today 6:00 PM · <b>8 seats left</b> <button onclick="this.textContent='✓ Booked'" style="background:#D4AF6A;border:0;border-radius:9999px;padding:5px 16px;font-weight:700;cursor:pointer">Book Seat</button><br>Yoga · Tomorrow 7:30 AM · <b style="color:#DC2626">Full</b> <button onclick="this.textContent='✓ Waitlisted'" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:5px 16px;font-weight:700;cursor:pointer">Join Waitlist</button></div></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">COMPLAINT BOX · DIRECT TO ADMIN</div><textarea placeholder="Equipment problem, cleanliness, trainer issue — tell admin directly..." style="width:100%;margin-top:14px;background:#0A0A0C;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;color:#fff;min-height:64px"></textarea><button onclick="this.textContent='✓ Sent to Admin'" style="margin-top:12px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:11px 26px;font-weight:700;cursor:pointer">Send to Admin</button></div>
+    </div>
       <div style="margin-top:20px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#D4AF6A">Other Classes Available</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px">
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🌅 6:00 AM · Strength · Coach Ananya</span>
@@ -652,6 +656,16 @@
         <div style="margin-top:14px;font-size:14px;line-height:2">Priya · Karur · <b>3 days left</b><br>Arun · Trichy · <b>5 days left</b><br>Divya · Coimbatore · <b>6 days left</b><br>Roshan · Chennai · <b>7 days left</b></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button onclick="this.textContent='✓ WhatsApp Sent to 4 Members'" style="background:#22C55E;color:#fff;border:0;border-radius:9999px;padding:12px 24px;font-weight:700;cursor:pointer">Send WhatsApp to All</button><button onclick="this.textContent='✓ Email Sent to 4 Members'" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:12px 24px;font-weight:700;cursor:pointer">Send Email to All</button></div>
         <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:10px">Sample data · In full version, list updates automatically from membership records.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
+        <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">INACTIVE MEMBERS · 7+ DAYS ABSENT</div>
+        <div style="margin-top:14px;font-size:14px;line-height:2">Kavitha · Karur · <b>9 days absent</b><br>Manikandan · Trichy · <b>12 days absent</b><br>Revathi · Chennai · <b>8 days absent</b></div>
+        <button onclick="this.textContent='✓ We Miss You Sent to 3 Members'" style="margin-top:16px;background:#22C55E;color:#fff;border:0;border-radius:9999px;padding:12px 24px;font-weight:700;cursor:pointer">Send "We Miss You" WhatsApp</button>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
+        <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">MEMBER COMPLAINTS</div>
+        <div style="margin-top:14px;font-size:14px;line-height:1.9">🔧 Treadmill 3 sound — Karur<br>🧹 Shower area cleaning — Trichy<br>🏋️ Dumbbell rack loose — Chennai</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:10px">Sample data · Complaints from member login appear here.</div>
       </div>
     </div>
   </div>
