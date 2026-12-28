@@ -578,7 +578,7 @@
 
 <section id="memberLogin" class="relative z-10 py-16 px-4" style="background:linear-gradient(180deg,#070709,#0E0E12)">
  <div class="mx-auto max-w-5xl">
-  <div class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Already a member?</div>
+  <div id="memberKicker" class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Already a member?</div>
   <h2 class="font-serif-display text-4xl sm:text-5xl text-white mt-2">Your fitness journey <span style="color:#D4AF6A;font-style:italic">continues here.</span></h2>
   <div id="loginBox" style="margin-top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:24px;padding:26px">
     <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -600,16 +600,17 @@
     <div style="margin-top:22px;background:linear-gradient(135deg,rgba(220,38,38,.18),rgba(212,175,106,.14));border:1px solid rgba(212,175,106,.4);border-radius:24px;padding:26px;color:#fff">
       <div style="font-size:11px;letter-spacing:.24em;color:#D4AF6A">SLAM VIRTUAL STUDIO · YOUR GYM, ANYWHERE</div>
       <div class="text-2xl" style="margin-top:8px"><span style="color:#F87171">●</span> LIVE Classes at Fixed Timings</div>
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button disabled title="Live classes start in the full version" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.45);border:0;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:not-allowed">Join Live Class</button>
+        <button onclick="playRecording()" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">▶ Today's Workout Recording</button>
+        <span style="font-size:12px;color:rgba(255,255,255,.65)">Missed the live class? Today's recording stays available for the next 24 hours.</span>
+      </div>
+      <div style="margin-top:20px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#D4AF6A">Other Classes Available</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px">
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🌅 6:00 AM · Strength · Coach Ananya</span>
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🧘 7:30 AM · Yoga · Coach Meera</span>
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🌆 6:00 PM · Zumba · Coach Karthik</span>
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🌙 7:30 PM · HIIT · Coach Arjun</span>
-      </div>
-      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <button disabled title="Live classes start in the full version" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.45);border:0;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:not-allowed">Join Live Class</button>
-        <button onclick="playRecording()" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">▶ Today's Workout Recording</button>
-        <span style="font-size:12px;color:rgba(255,255,255,.65)">Missed the live class? Today's recording stays available for the next 24 hours.</span>
       </div>
       <div style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)">Workouts completed: <b style="color:#fff">24</b> · Active time: <b style="color:#fff">16 hrs</b> · Tamil &amp; English classes · Beginner to advanced · No-equipment options</div>
     </div>
@@ -617,8 +618,8 @@
  </div>
 </section>
 <script>
-function memberLogin(){var u=document.getElementById('loginUser').value.trim();if(u)document.getElementById('memberName').textContent=u.split('@')[0];document.getElementById('loginBox').style.display='none';document.getElementById('memberDash').style.display='block';document.querySelectorAll('body > *:not(#memberLogin):not(script):not(style)').forEach(function(el){el.dataset.prevDisplay=el.style.display;el.style.display='none';});window.scrollTo(0,0);}
-function memberLogout(){document.querySelectorAll('body > *').forEach(function(el){if(el.dataset.prevDisplay!==undefined){el.style.display=el.dataset.prevDisplay;delete el.dataset.prevDisplay;}});document.getElementById('memberDash').style.display='none';document.getElementById('loginBox').style.display='block';var v=document.getElementById('recordingVideo');if(v)v.pause();}
+function memberLogin(){var u=document.getElementById('loginUser').value.trim();if(u)document.getElementById('memberName').textContent=u.split('@')[0];document.getElementById('loginBox').style.display='none';document.getElementById('memberDash').style.display='block';document.getElementById('memberKicker').textContent="SLAM's Member Area";document.querySelectorAll('body > *:not(#memberLogin):not(script):not(style)').forEach(function(el){el.dataset.prevDisplay=el.style.display;el.style.display='none';});window.scrollTo(0,0);}
+function memberLogout(){document.querySelectorAll('body > *').forEach(function(el){if(el.dataset.prevDisplay!==undefined){el.style.display=el.dataset.prevDisplay;delete el.dataset.prevDisplay;}});document.getElementById('memberDash').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('memberKicker').textContent='Already a member?';var v=document.getElementById('recordingVideo');if(v)v.pause();}
 function playRecording(){var b=document.getElementById('recordingBox'),v=document.getElementById('recordingVideo');b.style.display='block';if(!v.src)v.src=document.getElementById('splashVideo').src;v.play();b.scrollIntoView({behavior:'smooth',block:'center'});}
 </script>
   <!-- ==================== 9. FOOTER ==================== -->
