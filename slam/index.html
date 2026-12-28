@@ -1253,6 +1253,7 @@
     @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     footer a{transition:transform .3s ease}
     footer a:hover{transform:translateY(-2px)}
+  #studioSocialLinks a, footer a{background:linear-gradient(135deg,#141416,#2a2113);color:#E5C98E!important;border:1px solid #D4AF6A!important;box-shadow:0 4px 14px rgba(212,175,106,.25);font-weight:600}
   </style>
   <script>
     (function(){
@@ -1263,7 +1264,7 @@
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
       document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
       var rg=document.getElementById('reviewsGrid');
-      if(rg){setInterval(function(){rg.scrollBy({left:rg.clientWidth*.85,behavior:'smooth'});if(rg.scrollLeft+rg.clientWidth>=rg.scrollWidth-10)setTimeout(function(){rg.scrollTo({left:0,behavior:'smooth'})},600)},3500)}
+      if(rg){setInterval(function(){rg.scrollBy({left:rg.clientWidth*.85,behavior:'smooth'});if(rg.scrollLeft+rg.clientWidth>=rg.scrollWidth-10)setTimeout(function(){rg.scrollTo({left:0,behavior:'smooth'})},600)},1800)}
     })();
   </script>
 </body>
