@@ -588,11 +588,6 @@
       <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:12px">Comfortable time to train. Members check crowd before leaving home — powered by fingerprint entry count. <i>Sample data</i></div>
     </div>
     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
-      <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">WHATSAPP RENEWAL REMINDER</div>
-      <div style="background:#0B141A;border-radius:14px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6">Hi Priya 👋 Your SLAM membership expires in <b>7 days</b>. Renew in one tap and keep your streak alive 🔥<br><span style="color:#4ADE80">▶ Renew Now</span></div>
-      <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:12px">Automatic reminder before expiry — no member slips away silently. <i>Sample message</i></div>
-    </div>
-    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
       <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">ATTENDANCE STREAK REWARDS</div>
       <div style="font-size:20px;font-weight:700;margin-top:10px">21-Day Streak = Free PT Session 🏆</div>
       <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:12px">Fingerprint attendance builds streaks, streaks earn rewards, rewards bring members back. <i>Sample data</i></div>
@@ -640,11 +635,28 @@
       <div style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)">Workouts completed: <b style="color:#fff">24</b> · Active time: <b style="color:#fff">16 hrs</b> · Tamil &amp; English classes · Beginner to advanced · No-equipment options</div>
     </div>
   </div>
+  <div id="adminDash" style="display:none;margin-top:28px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div class="text-2xl text-white">Welcome, <b>Admin</b> <span style="font-size:11px;color:#D4AF6A;border:1px solid #D4AF6A;border-radius:9999px;padding:3px 12px;letter-spacing:.14em">ADMIN AREA</span></div><button onclick="memberLogout()" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9999px;padding:8px 20px;cursor:pointer">Logout</button></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
+        <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">UPDATE PRICING</div>
+        <label style="display:block;margin-top:14px;font-size:13px;color:rgba(255,255,255,.65)">Studio Access (₹/year)<input id="priceAccess" value="14999" style="width:100%;margin-top:6px;background:#0A0A0C;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 14px;color:#fff"></label>
+        <label style="display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.65)">Transformation Pro (₹/year)<input id="pricePro" value="24999" style="width:100%;margin-top:6px;background:#0A0A0C;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 14px;color:#fff"></label>
+        <button onclick="this.textContent='✓ Prices Updated'" style="margin-top:16px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:12px 28px;font-weight:700;cursor:pointer">Save Prices</button>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
+        <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">RENEWALS DUE WITHIN 7 DAYS</div>
+        <div style="margin-top:14px;font-size:14px;line-height:2">Priya · Karur · <b>3 days left</b><br>Arun · Trichy · <b>5 days left</b><br>Divya · Coimbatore · <b>6 days left</b><br>Roshan · Chennai · <b>7 days left</b></div>
+        <button onclick="this.textContent='✓ WhatsApp Reminders Sent to 4 Members'" style="margin-top:16px;background:#22C55E;color:#fff;border:0;border-radius:9999px;padding:12px 28px;font-weight:700;cursor:pointer">Send WhatsApp Reminder to All</button>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:10px">Sample data · In full version, list updates automatically from membership records.</div>
+      </div>
+    </div>
+  </div>
  </div>
 </section>
 <script>
-function memberLogin(){var u=document.getElementById('loginUser').value.trim();document.getElementById('memberName').textContent=u?u.split('@')[0]:'';document.getElementById('loginBox').style.display='none';document.getElementById('memberDash').style.display='block';document.getElementById('memberKicker').textContent="SLAM's Member Area";document.querySelectorAll('body > *:not(#memberLogin):not(script):not(style)').forEach(function(el){el.dataset.prevDisplay=el.style.display;el.style.display='none';});window.scrollTo(0,0);}
-function memberLogout(){document.querySelectorAll('body > *').forEach(function(el){if(el.dataset.prevDisplay!==undefined){el.style.display=el.dataset.prevDisplay;delete el.dataset.prevDisplay;}});document.getElementById('memberDash').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('memberKicker').textContent='Already a member?';var v=document.getElementById('recordingVideo');if(v)v.pause();}
+function memberLogin(){var u=document.getElementById('loginUser').value.trim();var pw=document.getElementById('loginPass').value.trim();var isAdmin=(u.toLowerCase()==='admin'&&pw==='admin');document.getElementById('memberName').textContent=u?u.split('@')[0]:'';document.getElementById('loginBox').style.display='none';document.getElementById(isAdmin?'adminDash':'memberDash').style.display='block';document.getElementById('memberKicker').textContent=isAdmin?'SLAM Admin Area':"SLAM's Member Area";document.querySelectorAll('body > *:not(#memberLogin):not(script):not(style)').forEach(function(el){el.dataset.prevDisplay=el.style.display;el.style.display='none';});window.scrollTo(0,0);}
+function memberLogout(){document.querySelectorAll('body > *').forEach(function(el){if(el.dataset.prevDisplay!==undefined){el.style.display=el.dataset.prevDisplay;delete el.dataset.prevDisplay;}});document.getElementById('memberDash').style.display='none';document.getElementById('adminDash').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('memberKicker').textContent='Already a member?';var v=document.getElementById('recordingVideo');if(v)v.pause();}
 function playRecording(){var b=document.getElementById('recordingBox'),v=document.getElementById('recordingVideo');b.style.display='block';v.play();b.scrollIntoView({behavior:'smooth',block:'center'});}
 </script>
   <!-- ==================== 9. FOOTER ==================== -->
