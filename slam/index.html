@@ -460,6 +460,9 @@
           <button id="tabBranches" type="button" class="pb-3 text-xs font-medium tracking-[0.18em] uppercase border-b-2 border-transparent text-black/50 hover:text-[#141416]">
             Branches &amp; Hours
           </button>
+          <button id="tabTrainers" type="button" class="pb-3 text-xs font-medium tracking-[0.18em] uppercase border-b-2 border-transparent text-black/50 hover:text-[#141416]">
+            Transparent PT Pricing
+          </button>
         </div>
 
         <!-- Rating Badge Header (Clean — No Upload Button) -->
@@ -472,7 +475,7 @@
         <div id="studioGalleryGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <!-- Branches & Hours Grid -->
-        <div id="studioBranchesGrid" class="mt-6 hidden grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div id="studioBranchesGrid" class="mt-6 hidden grid-cols-1 md:grid-cols-2 gap-5"></div><div id="studioTrainersGrid" class="mt-6 hidden"></div>
       </div>
     </section>
 
@@ -596,19 +599,6 @@
   <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:16px">Shown with sample data. Live integration depends on your existing fingerprint device and software — we will verify with your team before promising.</div>
  </div>
 </section>
-<section class="relative z-10 py-16 px-4" style="background:#0A0A0C">
- <div class="mx-auto max-w-5xl">
-  <div class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Meet Your Trainers</div>
-  <h2 class="font-serif-display text-4xl sm:text-5xl text-white mt-2">Transparent PT pricing. <span style="color:#D4AF6A;font-style:italic">No hidden deals.</span></h2>
-  <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:10px">Every session, every rupee — shown openly. Payment only to SLAM's official account, never to a trainer personally. <i>Sample trainer data</i></div>
-  <div id="trainerList" style="margin-top:28px;display:flex;flex-direction:column;gap:16px"></div>
- </div>
-</section>
-<script>
-var TRAINERS=[{n:'Vikram',d:'Chennai',e:'12 years · Strength & Conditioning',r:4.9,p:'₹750 / session'},{n:'Arjun',d:'Karur',e:'8 years · Strength & Fat Loss',r:4.8,p:'₹583 / session'},{n:'Karthik',d:'Trichy',e:'10 years · Bodybuilding',r:4.7,p:'₹667 / session'},{n:'Ananya',d:'Coimbatore',e:'7 years · Functional & HIIT',r:4.6,p:'₹625 / session'},{n:'Meera',d:'Karur',e:'6 years · Yoga & Mobility',r:4.5,p:'₹583 / session'}];
-function renderTrainers(dist){var list=TRAINERS.slice().sort(function(a,b){return b.r-a.r});document.getElementById('trainerList').innerHTML=list.map(function(t){return '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:20px;color:#fff"><div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#D4AF6A);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none">'+t.n[0]+'</div><div style="flex:1;min-width:180px"><div style="font-size:20px;font-weight:700">'+t.n+' <span style="font-size:12px;color:#D4AF6A">· '+t.d+'</span></div><div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">'+t.e+'</div><div style="font-size:13px;color:#D4AF6A;margin-top:4px">★ '+t.r+' member rating</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:700;color:#D4AF6A">'+t.p+'</div><button onclick="this.textContent=\'✓ Request Sent\'" style="margin-top:10px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:10px 26px;font-weight:700;cursor:pointer">Book Trainer</button></div></div>'}).join('')}
-renderTrainers();
-</script>
 <section id="memberLogin" class="relative z-10 py-16 px-4" style="background:linear-gradient(180deg,#070709,#0E0E12)">
  <div class="mx-auto max-w-5xl">
   <div id="memberKicker" class="text-[11px] tracking-[0.28em] uppercase text-[#D4AF6A]">Already a member?</div>
@@ -1122,11 +1112,11 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         }
 
         var gGrid = document.getElementById('studioGalleryGrid');
-        var bGrid = document.getElementById('studioBranchesGrid');
+        var bGrid = document.getElementById('studioBranchesGrid'); var tGrid=document.getElementById('studioTrainersGrid');
 
         if (activeTab === 'gallery') {
           gGrid.classList.remove('hidden');
-          bGrid.classList.add('hidden');
+          bGrid.classList.add('hidden'); tGrid.classList.add('hidden');
           gGrid.innerHTML = '';
           data.gallery.forEach(function (item) {
             var card = document.createElement('button');
@@ -1156,8 +1146,8 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
             });
             gGrid.appendChild(card);
           });
-        } else {
-          gGrid.classList.add('hidden');
+        } else if (activeTab === 'trainers') { gGrid.classList.add('hidden'); bGrid.classList.add('hidden'); tGrid.classList.remove('hidden'); var TR={Chennai:[['Vikram','12 years · Strength & Conditioning',4.9,'₹750 / session'],['Deepak','9 years · Fat Loss',4.7,'₹650 / session'],['Priya','7 years · Yoga & Mobility',4.6,'₹600 / session']],Trichy:[['Karthik','10 years · Bodybuilding',4.7,'₹667 / session'],['Mohammed','8 years · Strength',4.6,'₹600 / session'],['Sneha','6 years · Functional',4.5,'₹550 / session']],Coimbatore:[['Ananya','7 years · Functional & HIIT',4.6,'₹625 / session'],['Rahul','9 years · Powerlifting',4.5,'₹600 / session'],['Divya','5 years · Zumba & Mobility',4.4,'₹500 / session']],Karur:[['Arjun','8 years · Strength & Fat Loss',4.8,'₹583 / session'],['Meera','6 years · Yoga & Mobility',4.5,'₹583 / session'],['Surya','5 years · General Fitness',4.3,'₹450 / session']]}; tGrid.innerHTML='<div style="font-size:13px;color:rgba(0,0,0,.6);margin-bottom:16px">Every session, every rupee — shown openly. Payment only to SLAM official account, never to a trainer personally. <i>Sample trainer data · '+activeDistrict+'</i></div>'+TR[activeDistrict].sort(function(a,b){return b[2]-a[2]}).map(function(t){return '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#141416;border:1px solid rgba(212,175,106,.4);border-radius:20px;padding:20px;color:#fff;margin-bottom:14px"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#D4AF6A);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex:none">'+t[0][0]+'</div><div style="flex:1;min-width:170px"><div style="font-size:19px;font-weight:700">'+t[0]+' <span style="font-size:12px;color:#D4AF6A">· '+activeDistrict+'</span></div><div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:3px">'+t[1]+'</div><div style="font-size:13px;color:#D4AF6A;margin-top:3px">★ '+t[2]+' member rating</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:700;color:#D4AF6A">'+t[3]+'</div><button onclick="this.textContent=\'✓ Request Sent\'" style="margin-top:9px;background:linear-gradient(90deg,#DC2626,#D4AF6A);border:0;border-radius:9999px;padding:10px 24px;font-weight:700;cursor:pointer">Book Trainer</button></div></div>'}).join(''); } else {
+          gGrid.classList.add('hidden'); tGrid.classList.add('hidden');
           bGrid.classList.remove('hidden');
           bGrid.classList.add('grid');
           bGrid.innerHTML = data.branches.map(function (b) {
@@ -1186,7 +1176,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
       });
 
       var tabGallery = document.getElementById('tabGallery');
-      var tabBranches = document.getElementById('tabBranches');
+      var tabBranches = document.getElementById('tabBranches'); var tabTrainers=document.getElementById('tabTrainers'); function setTabStyles(){var on='pb-3 text-xs font-semibold tracking-[0.18em] uppercase border-b-2 border-[#141416] text-[#141416]',off='pb-3 text-xs font-medium tracking-[0.18em] uppercase border-b-2 border-transparent text-black/50 hover:text-[#141416]';tabGallery.className=activeTab==='gallery'?on:off;tabBranches.className=activeTab==='branches'?on:off;tabTrainers.className=activeTab==='trainers'?on:off;} if(tabTrainers){tabTrainers.addEventListener('click',function(){activeTab='trainers';setTabStyles();renderStudioSection();});}
       if (tabGallery && tabBranches) {
         tabGallery.addEventListener('click', function () {
           activeTab = 'gallery';
