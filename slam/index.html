@@ -589,13 +589,14 @@
     <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.55)">Forgot password? · Explore member benefits · Demo: any ID &amp; password works</div>
   </div>
   <div id="memberDash" style="display:none;margin-top:28px">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div class="text-2xl text-white">Welcome back, <b id="memberName">Priya</b>! <span style="font-size:11px;color:#4ADE80;border:1px solid #4ADE80;border-radius:9999px;padding:3px 12px;letter-spacing:.14em">ACTIVE · PREMIUM</span></div><button onclick="document.getElementById('memberDash').style.display='none';document.getElementById('loginBox').style.display='block'" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9999px;padding:8px 20px;cursor:pointer">Logout</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div class="text-2xl text-white">Welcome back, <b id="memberName">Priya</b>! <span style="font-size:11px;color:#4ADE80;border:1px solid #4ADE80;border-radius:9999px;padding:3px 12px;letter-spacing:.14em">ACTIVE · PREMIUM</span></div><button onclick="memberLogout()" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9999px;padding:8px 20px;cursor:pointer">Logout</button></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px">
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">MEMBERSHIP EXPIRES IN</div><div style="font-size:44px;font-weight:800">24 days</div><div style="color:rgba(255,255,255,.6);font-size:13px">Renewal: 21 Jan 2027 · Annual Premium</div><button style="margin-top:12px;background:#DC2626;color:#fff;border:0;border-radius:9999px;padding:10px 22px;font-weight:700;cursor:pointer">Renew Membership</button></div>
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">ATTENDANCE · FINGERPRINT ENTRY</div><div style="font-size:44px;font-weight:800">18 days</div><div style="color:rgba(255,255,255,.6);font-size:13px">This month · Goal 22 days<br>✓ Today recorded · Biometric check-in 7:15 AM<br>Streak: 5 days 🔥</div></div>
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">PERSONAL TRAINING</div><div style="font-size:44px;font-weight:800">6 / 12</div><div style="color:rgba(255,255,255,.6);font-size:13px">Sessions completed<br>Trainer: <b style="color:#fff">Arjun</b><br>Next PT: Tomorrow, 7:00 AM</div></div>
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">MY PROGRESS &amp; REWARDS</div><div style="font-size:44px;font-weight:800">-4.2 kg</div><div style="color:rgba(255,255,255,.6);font-size:13px">Since joining · InBody updated<br>Reward points: 1,250 · Gold badge 🏆<br>Next class: Zumba, Today 6 PM</div></div>
     </div>
+    <div id="recordingBox" style="display:none;margin-top:22px;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,106,.4)"><video id="recordingVideo" controls playsinline style="width:100%;max-height:520px;object-fit:cover;display:block;background:#000"></video><div style="padding:14px 20px;color:#fff;background:#0E0E12;font-size:13px">▶ Today's Workout Recording · Available for the next 24 hours</div></div>
     <div style="margin-top:22px;background:linear-gradient(135deg,rgba(220,38,38,.18),rgba(212,175,106,.14));border:1px solid rgba(212,175,106,.4);border-radius:24px;padding:26px;color:#fff">
       <div style="font-size:11px;letter-spacing:.24em;color:#D4AF6A">SLAM VIRTUAL STUDIO · YOUR GYM, ANYWHERE</div>
       <div class="text-2xl" style="margin-top:8px"><span style="color:#F87171">●</span> LIVE Classes at Fixed Timings</div>
@@ -606,8 +607,8 @@
         <span style="border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:9px 18px">🌙 7:30 PM · HIIT · Coach Arjun</span>
       </div>
       <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <button style="background:#DC2626;color:#fff;border:0;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">Join Live Class</button>
-        <button style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">▶ Today's Workout Recording</button>
+        <button disabled title="Live classes start in the full version" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.45);border:0;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:not-allowed">Join Live Class</button>
+        <button onclick="playRecording()" style="background:none;border:1px solid #D4AF6A;color:#D4AF6A;border-radius:9999px;padding:13px 30px;font-weight:700;cursor:pointer">▶ Today's Workout Recording</button>
         <span style="font-size:12px;color:rgba(255,255,255,.65)">Missed the live class? Today's recording stays available for the next 24 hours.</span>
       </div>
       <div style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)">Workouts completed: <b style="color:#fff">24</b> · Active time: <b style="color:#fff">16 hrs</b> · Tamil &amp; English classes · Beginner to advanced · No-equipment options</div>
@@ -616,7 +617,9 @@
  </div>
 </section>
 <script>
-function memberLogin(){var u=document.getElementById('loginUser').value.trim();if(u)document.getElementById('memberName').textContent=u.split('@')[0];document.getElementById('loginBox').style.display='none';document.getElementById('memberDash').style.display='block';document.getElementById('memberDash').scrollIntoView({behavior:'smooth'});}
+function memberLogin(){var u=document.getElementById('loginUser').value.trim();if(u)document.getElementById('memberName').textContent=u.split('@')[0];document.getElementById('loginBox').style.display='none';document.getElementById('memberDash').style.display='block';document.querySelectorAll('body > *:not(#memberLogin):not(script):not(style)').forEach(function(el){el.dataset.prevDisplay=el.style.display;el.style.display='none';});window.scrollTo(0,0);}
+function memberLogout(){document.querySelectorAll('body > *').forEach(function(el){if(el.dataset.prevDisplay!==undefined){el.style.display=el.dataset.prevDisplay;delete el.dataset.prevDisplay;}});document.getElementById('memberDash').style.display='none';document.getElementById('loginBox').style.display='block';var v=document.getElementById('recordingVideo');if(v)v.pause();}
+function playRecording(){var b=document.getElementById('recordingBox'),v=document.getElementById('recordingVideo');b.style.display='block';if(!v.src)v.src=document.getElementById('splashVideo').src;v.play();b.scrollIntoView({behavior:'smooth',block:'center'});}
 </script>
   <!-- ==================== 9. FOOTER ==================== -->
   <footer class="relative z-10 border-t border-white/10 bg-[#070709] py-14 text-center">
