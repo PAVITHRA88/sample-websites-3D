@@ -223,7 +223,7 @@
         if (btn) btn.classList.add('enabled');
       }
       var sv=document.getElementById('splashVideo');
-      if(sv){sv.addEventListener('ended',unlockIntro);var pr=sv.play();if(pr&&pr.catch)pr.catch(function(){sv.muted=true;sv.play();});}
+      if(sv){sv.addEventListener('ended',unlockIntro);var pr=sv.play();if(pr&&pr.catch)pr.catch(function(){sv.muted=true;sv.play();var t=document.createElement('button');t.textContent='🔊 Tap for Sound';t.style.cssText='position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:2;border:1px solid #D4AF6A;color:#D4AF6A;background:rgba(0,0,0,.55);border-radius:9999px;padding:10px 22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;';t.onclick=function(){sv.muted=false;sv.currentTime=0;sv.play();t.remove();};document.getElementById('introOverlay').appendChild(t);});}
       setTimeout(unlockIntro, 9000);
     })();
   </script>
