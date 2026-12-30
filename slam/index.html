@@ -223,7 +223,7 @@
         if (btn) btn.classList.add('enabled');
         var ring=document.createElement('div');ring.style.cssText='position:absolute;left:50%;top:45%;width:60px;height:60px;border:2px solid rgba(220,38,38,.9);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:1;transition:all .9s ease-out;pointer-events:none;z-index:1;';document.getElementById('introOverlay').appendChild(ring);requestAnimationFrame(function(){ring.style.transform='translate(-50%,-50%) scale(6)';ring.style.opacity='0';});setTimeout(function(){ring.remove()},1000);
       }
-      var sv=document.getElementById('splashVideo');
+      var sv=document.getElementById('splashVideo'); if(sv)sv.playbackRate=1.3;
       if(sv){sv.addEventListener('ended',unlockIntro);var pr=sv.play();if(pr&&pr.catch)pr.catch(function(){sv.muted=true;sv.play();});}
       setTimeout(unlockIntro, 9000);
     })();
