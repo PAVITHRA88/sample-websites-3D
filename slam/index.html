@@ -181,7 +181,7 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0A0A0C; }
     ::-webkit-scrollbar-thumb { background: #2D2A24; border-radius: 9999px; }
-  </style>
+  html,body{overflow-x:hidden}#pollEndDate:disabled,.pollNameInput:disabled{opacity:.45;color:#9CA3AF!important}</style>
 </head>
 <body class="antialiased selection:bg-[#D4AF6A] selection:text-[#0A0A0C]">
   <!-- ==================== 1. INTRO OVERLAY ==================== -->
@@ -235,7 +235,7 @@
 
   <!-- ==================== 3. STICKY TOP NAVBAR ==================== -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0C]/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <div class="mx-auto flex flex-wrap max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
       <a href="#top" class="font-serif-display text-2xl sm:text-3xl tracking-[0.2em] font-semibold text-white">
         S<span class="text-[#DC2626]">L</span>AM
       </a>
@@ -245,7 +245,7 @@
         <a href="#pricing" class="hover:text-[#D4AF6A] transition-colors">Memberships</a>
         <a href="#reviews" class="hover:text-[#D4AF6A] transition-colors">Reviews</a>
       </nav>
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <button
           id="audioToggleBtn"
           type="button"
