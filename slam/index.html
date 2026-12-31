@@ -253,7 +253,7 @@
       </nav>
       <div class="flex flex-wrap items-center gap-2">
         
-        <a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#4ADE80]/60 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4ADE80]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
+        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#4ADE80]/60 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4ADE80]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         
       </div>
     </div>
@@ -435,6 +435,38 @@
   <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:16px">Shown with sample data. Live integration depends on your existing fingerprint device and software — we will verify with your team before promising.</div>
  </div>
 </section>
+<section id="easyStart" class="relative z-10 py-14 px-4" style="background:#0A0A0C">
+ <div class="mx-auto max-w-5xl">
+  <div style="font-size:11px;letter-spacing:.28em;color:#D4AF6A">EASY START</div>
+  <h2 class="font-serif-display text-4xl text-white mt-2">Your goal, <span style="color:#D4AF6A;font-style:italic">in 2 taps.</span></h2>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px" id="goalBtns">
+    <button data-goal="Fat Loss" class="goal-btn">🔥 Fat Loss</button>
+    <button data-goal="Muscle Gain" class="goal-btn">💪 Muscle Gain</button>
+    <button data-goal="General Fitness" class="goal-btn">🏃 General Fitness</button>
+    <button data-goal="Women's Batch" class="goal-btn">🌸 Women's Batch</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px" id="timeBtns">
+    <button data-time="Morning" class="goal-btn">🌅 Morning</button>
+    <button data-time="Evening" class="goal-btn">🌇 Evening</button>
+  </div>
+  <div id="goalResult" style="margin-top:18px;color:#fff;font-size:15px"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:34px">
+    <div class="easy-card">📅<b>1. Book Free Slot</b><span>One tap, no payment</span></div>
+    <div class="easy-card">🎥<b>2. Studio Tour & InBody</b><span>See the gym, know your body</span></div>
+    <div class="easy-card">🏋️<b>3. Try 1 Guided Workout</b><span>Coach guides you fully</span></div>
+  </div>
+  <h3 class="font-serif-display text-3xl text-white" style="margin-top:44px">Real transformations</h3>
+  <div style="margin-top:16px;max-width:560px">
+    <div id="baBox" style="position:relative;height:300px;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,106,.4)">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#3a3a40,#141416);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px">BEFORE</div>
+      <div id="baAfter" style="position:absolute;inset:0;width:50%;overflow:hidden;background:linear-gradient(135deg,#D4AF6A,#7a5c1e);display:flex;align-items:center;justify-content:center;color:#0A0A0C;font-size:22px;font-weight:700">AFTER</div>
+    </div>
+    <input id="baRange" type="range" min="0" max="100" value="50" style="width:100%;margin-top:12px" aria-label="Before after slider">
+    <div style="color:rgba(255,255,255,.65);font-size:13px">Karur · 12 Weeks · -8 kg · Sample transformation</div>
+  </div>
+ </div>
+ <style>.goal-btn{background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:9999px;padding:11px 20px;font-size:14px;cursor:pointer}.goal-btn.sel{background:#D4AF6A;color:#0A0A0C;font-weight:700}.easy-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:6px;font-size:22px}.easy-card b{font-size:16px}.easy-card span{font-size:13px;color:rgba(255,255,255,.6)}</style>
+</section>
     <!-- ==================== 7. MEMBERSHIPS & PRICING (₹ INR) ==================== -->
     <section id="pricing" class="relative bg-[#0A0A0C] py-16 sm:py-24 border-t border-white/10">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -462,7 +494,7 @@
           <!-- Essential -->
           <div class="rounded-3xl border border-white/10 bg-[#121216] p-7 flex flex-col">
             <div class="text-xs tracking-[0.2em] uppercase text-white/60">Studio Access</div>
-            <div class="mt-3 font-serif-display text-4xl font-semibold text-white price-val" data-monthly="&#8377;2,499" data-quarterly="&#8377;6,499" data-annual="&#8377;14,999">&#8377;14,999</div>
+            <div class="mt-3 font-serif-display text-4xl font-semibold text-white price-val" data-monthly="&#8377;2,499" data-quarterly="&#8377;6,499" data-annual="&#8377;14,999">&#8377;14,999</div><div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:4px">≈ ₹1,250 / month</div>
             <ul class="mt-6 space-y-3 text-sm text-white/75 flex-1">
               <li>&#10003; Full strength &amp; cardio floor</li>
               <li>&#10003; Green functional turf access</li>
@@ -480,7 +512,7 @@
               <span class="text-xs tracking-[0.2em] uppercase text-[#D4AF6A]">Transformation Pro</span>
               <span class="rounded-full bg-[#D4AF6A] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#0A0A0C]">Popular</span>
             </div>
-            <div class="mt-3 font-serif-display text-4xl font-semibold text-[#D4AF6A] price-val" data-monthly="&#8377;4,999" data-quarterly="&#8377;12,999" data-annual="&#8377;24,999">&#8377;24,999</div>
+            <div class="mt-3 font-serif-display text-4xl font-semibold text-[#D4AF6A] price-val" data-monthly="&#8377;4,999" data-quarterly="&#8377;12,999" data-annual="&#8377;24,999">&#8377;24,999</div><div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:4px">≈ ₹2,083 / month</div>
             <ul class="mt-6 space-y-3 text-sm text-white/85 flex-1">
               <li>&#10003; Everything in Studio Access</li>
               <li>&#10003; 12 Guided PT sessions</li>
@@ -1079,7 +1111,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         }
         var pcts = [40,55,35,62,48,70,44,58];
         var pct = pcts[crowdBranchIdx % pcts.length];
-        var label = pct < 50 ? 'Comfortable' : pct <= 80 ? 'Crowded' : 'Full';
+        var label = pct < 50 ? '🟢 Free Now' : pct <= 80 ? '🟡 Busy' : '🔴 Full';
         var color = pct < 50 ? '#4ADE80' : pct <= 80 ? '#FACC15' : '#DC2626';
         var title = branches.length > 1 ? activeDistrict + ' - ' + branches[crowdBranchIdx].name + ' Studio' : activeDistrict + ' Studio';
         var t = document.getElementById('crowdTitle');
@@ -1087,7 +1119,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         var bar = document.getElementById('crowdBar');
         if (bar) { bar.style.width = pct + '%'; bar.style.background = 'linear-gradient(90deg,' + color + ',#D4AF6A)'; }
         var top = document.getElementById('crowdTop');
-        if (top) { top.textContent = '● ' + pct + '% Crowd'; top.style.color = color; top.style.borderColor = color; }
+        if (top) { top.textContent = label + ' · ' + pct + '%'; top.style.color = color; top.style.borderColor = color; }
       }
       function renderStudioSection() {
         var data = DISTRICTS[activeDistrict];
@@ -1368,6 +1400,19 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
 
 </style>
 <script>(function(){var v=document.getElementById('heroBgVideo');if(!v)return;v.addEventListener('ended',function(){v.pause();});document.addEventListener('pointerdown',function h(e){if(e.target.closest&&e.target.closest('#audioToggleBtn'))return;v.muted=false;document.removeEventListener('pointerdown',h);});})();</script>
+<a id="waFloat" target="_blank" rel="noopener" href="https://wa.me/918428182828?text=Hi%20SLAM%20Chennai%2C%20I%20want%20to%20book%20a%20free%20trial!" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)">💬</a>
+<script>(function(){
+var goal='',time='';
+function pick(id,attr,set){var box=document.getElementById(id);if(!box)return;box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');set(b.getAttribute(attr));show();});}
+function show(){var r=document.getElementById('goalResult');if(goal&&time)r.innerHTML='✅ <b>'+goal+' · '+time+'</b> — recommended: <b>Transformation Pro</b>. <a href="#pricing" style="color:#D4AF6A;font-weight:700">Book Free Trial →</a>';}
+pick('goalBtns','data-goal',function(v){goal=v});pick('timeBtns','data-time',function(v){time=v});
+var ba=document.getElementById('baRange'),af=document.getElementById('baAfter');
+if(ba&&af)ba.addEventListener('input',function(){af.style.width=ba.value+'%';});
+var lt=document.getElementById('langToggle'),ta=false;
+var pairs=[['Book Free Trial','இலவச ட்ரையல்'],['Explore Studio Photos','ஸ்டுடியோ போட்டோக்கள்'],['Choose Your District','உங்கள் மாவட்டம்'],['Memberships','கட்டணம்'],['Reviews','மதிப்புரைகள'],['Studios','ஸ்டுடியோக்கள்'],['Impact','பலன்கள்'],['Login','உள்நுழை']];
+if(lt)lt.addEventListener('click',function(){ta=!ta;document.querySelectorAll('a,button,div,span,h1,h2').forEach(function(el){if(el.children.length)return;var t=el.textContent.trim();pairs.forEach(function(pr){if(ta&&t===pr[0])el.textContent=pr[1];if(!ta&&t===pr[1])el.textContent=pr[0];});});});
+setInterval(function(){var d=document.getElementById('crowdDistrict');var wa=document.getElementById('waFloat');if(d&&wa)wa.href='https://wa.me/918428182828?text='+encodeURIComponent('Hi SLAM '+d.value+', I want to book a free trial!');},1500);
+})();</script>
 </body>
 </html>
 
