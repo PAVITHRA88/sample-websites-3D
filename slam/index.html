@@ -253,7 +253,7 @@
       </nav>
       <div class="flex flex-wrap items-center gap-2">
         
-        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#4ADE80]/60 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4ADE80]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
+        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         
       </div>
     </div>
@@ -1119,7 +1119,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         var bar = document.getElementById('crowdBar');
         if (bar) { bar.style.width = pct + '%'; bar.style.background = 'linear-gradient(90deg,' + color + ',#D4AF6A)'; }
         var top = document.getElementById('crowdTop');
-        if (top) { top.textContent = label + ' · ' + pct + '%'; top.style.color = color; top.style.borderColor = color; }
+        if (top) { top.innerHTML = label + ' · ' + pct + '% <span style="display:inline-block;animation:tapBounce 1s infinite">👇</span>'; top.style.color = color; top.style.borderColor = color; }
       }
       function renderStudioSection() {
         var data = DISTRICTS[activeDistrict];
@@ -1409,8 +1409,30 @@ pick('goalBtns','data-goal',function(v){goal=v});pick('timeBtns','data-time',fun
 var ba=document.getElementById('baRange'),af=document.getElementById('baAfter');
 if(ba&&af)ba.addEventListener('input',function(){af.style.width=ba.value+'%';});
 var lt=document.getElementById('langToggle'),ta=false;
-var pairs=[['Book Free Trial','இலவச ட்ரையல்'],['Explore Studio Photos','ஸ்டுடியோ போட்டோக்கள்'],['Choose Your District','உங்கள் மாவட்டம்'],['Memberships','கட்டணம்'],['Reviews','மதிப்புரைகள'],['Studios','ஸ்டுடியோக்கள்'],['Impact','பலன்கள்'],['Login','உள்நுழை']];
-if(lt)lt.addEventListener('click',function(){ta=!ta;document.querySelectorAll('a,button,div,span,h1,h2').forEach(function(el){if(el.children.length)return;var t=el.textContent.trim();pairs.forEach(function(pr){if(ta&&t===pr[0])el.textContent=pr[1];if(!ta&&t===pr[1])el.textContent=pr[0];});});});
+var dict={
+"STRENGTH.":"வலிமை.","LIFESTYLE.":"வாழ்க்கை முறை.","DISCIPLINE.":"ஒழுக்கம்.",
+"South India's premier functional training & strength studio across":"தென்னிந்தியாவின் சிறந்த பயிற்சி ஸ்டுடியோ —",
+"Built for serious lifters, fat-loss transformations, and everyday longevity.":"எடை குறைப்பு, தசை வளர்ச்சி மற்றும் தினசரி ஆரோக்கியத்திற்காக.",
+"CHOOSE YOUR DISTRICT":"உங்கள் மாவட்டத்தை தேர்ந்தெடுங்கள்","Choose Your District":"உங்கள் மாவட்டம்",
+"Book Free Trial":"இலவச ட்ரையல் புக் செய்யுங்கள்","Explore Studio Photos":"ஸ்டுடியோ போட்டோக்கள்",
+"SLAM BY THE NUMBERS":"எண்களில் SLAM","DISTRICT HUBS":"மாவட்டங்கள்","TAMIL NADU STUDIOS":"தமிழ்நாடு ஸ்டுடியோக்கள்","ACTIVE MEMBERS":"உறுப்பினர்கள்","AVERAGE RATING":"சராசரி மதிப்பீடு",
+"Explore Our":"எங்கள்","Studios.":"ஸ்டுடியோக்கள்.","STUDIO GALLERY":"ஸ்டுடியோ படங்கள்","BRANCHES & HOURS":"கிளைகள் & நேரம்","TRANSPARENT PT PRICING":"வெளிப்படையான PT கட்டணம்",
+"Smart features,":"ஸ்மார்ட் அம்சங்கள்,","powered by your fingerprint system.":"உங்கள் கைரேகை முறையால் இயங்கும்.",
+"LIVE CROWD INDICATOR":"நேரடி கூட்ட நிலை","ATTENDANCE STREAK REWARDS":"வருகை வெகுமதிகள்",
+"Invest In Your":"உங்கள்","Strength.":"வலிமையில் முதலீடு.","MEMBERSHIPS & PLANS":"உறுப்பினர் திட்டங்கள்",
+"Member":"உறுப்பினர்","Reviews.":"மதிப்புரைகள.","VERIFIED VOICES":"உண்மையான கருத்துகள்",
+"Your goal,":"உங்கள் இலக்கு,","in 2 taps.":"2 தட்டலில்.","EASY START":"எளிய தொடக்கம்",
+"Already a member?":"ஏற்கனவே உறுப்பினரா?","Your fitness journey continues here.":"உங்கள் உடற்பயிற்சி பயணம் இங்கே தொடரும்.",
+"Impact":"பலன்கள்","Studios":"ஸ்டுடியோக்கள்","Memberships":"கட்டணம்","Reviews":"மதிப்புரைகள","Login":"உள்நுழை",
+"TAMIL NADU'S PREMIER UNISEX STUDIO":"தமிழ்நாட்டின் சிறந்த யுனிசெக்ஸ் ஸ்டுடியோ",
+"WHAT'S POSSIBLE NEXT":"அடுத்து என்ன சாத்தியம்","Real transformations":"உண்மையான மாற்றங்கள்",
+"Book Trial":"ட்ரையல் புக்","BOOK TRIAL":"ட்ரையல் புக்","BOOK FREE TRIAL":"இலவச ட்ரையல்"
+};
+var orig=new WeakMap();
+function applyLang(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;if(!orig.has(n))orig.set(n,n.nodeValue);
+if(ta&&dict[t])n.nodeValue=n.nodeValue.replace(t,dict[t]);else if(!ta)n.nodeValue=orig.get(n);});}
+if(lt)lt.addEventListener('click',function(){ta=!ta;applyLang();});
 setInterval(function(){var d=document.getElementById('crowdDistrict');var wa=document.getElementById('waFloat');if(d&&wa)wa.href='https://wa.me/918428182828?text='+encodeURIComponent('Hi SLAM '+d.value+', I want to book a free trial!');},1500);
 })();</script>
 </body>
