@@ -1450,7 +1450,7 @@ var BR={Chennai:['Anna Nagar West','Washermenpet','Ashok Nagar','Gandhi Nagar','
 function route(){
  var h=location.hash||'#/'; var rv=document.getElementById('roleView'),rc=document.getElementById('roleContent');
  var mains=document.querySelectorAll('main > section:not(#roleView)');
- if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';mains.forEach(function(x){x.style.display=''});return;}
+ if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';mains.forEach(function(x){if(x.id!=='pollSection')x.style.display=''});return;}
  mains.forEach(function(x){x.style.display='none'});rv.style.display='block';window.scrollTo(0,0);
  var parts=h.slice(2).split('/');var role=parts[0],name=decodeURIComponent(parts[1]||'');
  if(role==='member'){rc.innerHTML=head('MEMBER AREA','Welcome back 👋')+grid([card('MEMBERSHIP','24 days left'),card('ATTENDANCE STREAK','🔥 5 days'),card('PT SESSIONS','6 / 12'),card('NEXT CLASS','Zumba · 6 PM')])+'<div style="margin-top:22px;color:#fff"><button class="goal-btn" onclick="this.textContent=\'✓ Seat Booked\'">Book a Class</button> <button class="goal-btn" onclick="location.hash=\'#memberLogin\';location.reload()">24-hr Workout Recording</button></div><textarea placeholder="Complaint box — direct to admin" style="width:100%;margin-top:18px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:14px"></textarea>';}
