@@ -1104,13 +1104,13 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         var dsel = document.getElementById('crowdDistrict');
         if (dsel) {
           dsel.innerHTML = Object.keys(DISTRICTS).map(function(d){return '<option value="'+d+'"'+(d===activeDistrict?' selected':'')+'>'+d+'</option>';}).join('');
-          dsel.onchange = function(){ var y=window.scrollY; activeDistrict = dsel.value; crowdBranchIdx = 0; updateDistrictButtons(); renderStudioSection(); var bs=document.getElementById('bookingDistrictSelect'); if(bs) bs.value=activeDistrict; dsel.blur();requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y)},50);}); };
+          dsel.onchange = function(){ var y=window.scrollY; var card=document.getElementById('smartFeatures'); var top0=card?card.getBoundingClientRect().top:0; activeDistrict = dsel.value; crowdBranchIdx = 0; updateDistrictButtons(); renderStudioSection(); var bs=document.getElementById('bookingDistrictSelect'); if(bs) bs.value=activeDistrict; dsel.blur();requestAnimationFrame(function(){var d=(card?card.getBoundingClientRect().top:0)-top0;window.scrollBy(0,d);setTimeout(function(){var d2=(card?card.getBoundingClientRect().top:0)-top0;window.scrollBy(0,d2);},80);}); };
         }
         var sel = document.getElementById('crowdBranch');
         if (sel) {
           sel.innerHTML = branches.map(function(b,i){return '<option value="'+i+'"'+(i===crowdBranchIdx?' selected':'')+'>'+b.name+'</option>';}).join('');
           sel.style.display = branches.length > 1 ? '' : 'none';
-          sel.onchange = function(){ var y=window.scrollY; crowdBranchIdx = parseInt(sel.value,10); renderCrowd(); dsel.blur();requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y)},50);}); };
+          sel.onchange = function(){ var y=window.scrollY; crowdBranchIdx = parseInt(sel.value,10); renderCrowd(); dsel.blur();requestAnimationFrame(function(){var d=(card?card.getBoundingClientRect().top:0)-top0;window.scrollBy(0,d);setTimeout(function(){var d2=(card?card.getBoundingClientRect().top:0)-top0;window.scrollBy(0,d2);},80);}); };
         }
         var pcts = [40,55,35,62,48,70,44,58];
         var pct = pcts[crowdBranchIdx % pcts.length];
