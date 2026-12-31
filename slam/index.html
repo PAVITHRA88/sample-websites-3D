@@ -97,7 +97,7 @@
     }
 
     /* Photorealistic vertical pro-style dumbbell drop */
-    .dumbbell-stage { opacity:.45;
+    .dumbbell-stage {
       perspective: 900px;
       cursor: pointer;
       user-select: none;
@@ -181,8 +181,7 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0A0A0C; }
     ::-webkit-scrollbar-thumb { background: #2D2A24; border-radius: 9999px; }
-  html,body{overflow-x:hidden}#pollEndDate:disabled,.pollNameInput:disabled{opacity:.45;color:#9CA3AF!important}@media(min-width:768px){.dumbbell-stage{opacity:1}}
-:root{--accent-gold:#D4AF6A;--bg-card:#121216}
+  html,body{overflow-x:hidden}#pollEndDate:disabled,.pollNameInput:disabled{opacity:.45;color:#9CA3AF!important}:root{--accent-gold:#D4AF6A;--bg-card:#121216}
 </style>
 </head>
 <body class="antialiased selection:bg-[#D4AF6A] selection:text-[#0A0A0C]">
@@ -303,7 +302,7 @@
         <!-- Photorealistic Vertical Dumbbell (positioned upper-right on mobile) -->
         <div
           id="dumbbellStage"
-          class="dumbbell-stage absolute top-0 right-2 w-[96px] sm:w-[130px] lg:static lg:col-span-5 lg:w-full flex flex-col items-center justify-center z-20"
+          class="dumbbell-stage absolute top-0 right-2 w-[96px] sm:w-[130px] lg:static lg:col-span-5 lg:w-full flex flex-col items-center justify-center z-20 opacity-45 lg:opacity-100 transition-opacity"
           title="Tap to drop dumbbell"
         >
           <div class="relative flex items-center justify-center">
@@ -1391,7 +1390,9 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
     @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     footer a{transition:transform .3s ease}
     footer a:hover{transform:translateY(-2px)}
-  #studioSocialLinks a, footer .social-links a{background:linear-gradient(135deg,#141416,#2a2113);color:#E5C98E!important;border:1px solid #D4AF6A!important;box-shadow:0 4px 14px rgba(212,175,106,.25);font-weight:600}
+  #studioSocialLinks a, footer .social-links a{background:linear-gradient(135deg,#141416,#2a2113);color:#E5C98E!important;border:1px solid var(--accent-gold)!important;box-shadow:0 4px 14px rgba(212,175,106,.25);font-weight:600}
+  footer a:not(.rounded-full){color:rgba(255,255,255,.72);transition:color .2s ease}
+  footer a:not(.rounded-full):hover{color:var(--accent-gold)}
   </style>
   <script>
     (function(){
