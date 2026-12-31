@@ -267,7 +267,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
           </svg>
         </button>
-        <a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#4ADE80]/60 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4ADE80]">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
+        <a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#4ADE80]/60 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4ADE80]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         
       </div>
     </div>
@@ -495,8 +495,8 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px">
     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
       <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">LIVE CROWD INDICATOR</div>
-      <div style="font-size:20px;font-weight:700;margin-top:10px;color:#4ADE80">Karur Studio · 40% · Comfortable</div>
-      <div style="height:8px;background:rgba(255,255,255,.12);border-radius:9999px;margin-top:12px"><div style="width:40%;height:8px;border-radius:9999px;background:linear-gradient(90deg,#4ADE80,#D4AF6A)"></div></div>
+      <div id="crowdTitle" style="font-size:20px;font-weight:700;margin-top:10px;color:#4ADE80">Chennai - Anna Nagar West Studio · 40% · Comfortable</div><select id="crowdBranch" aria-label="Select branch" style="margin-top:12px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:9999px;padding:8px 14px;font-size:13px;max-width:100%"></select>
+      <div style="height:8px;background:rgba(255,255,255,.12);border-radius:9999px;margin-top:12px"><div id="crowdBar" style="width:40%;height:8px;border-radius:9999px;background:linear-gradient(90deg,#4ADE80,#D4AF6A)"></div></div>
       <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:12px">Comfortable time to train. Members check crowd before leaving home — powered by fingerprint entry count. <i>Sample data</i></div><div style="font-size:13px;font-style:italic;margin-top:18px"><span style="color:#4ADE80">● Green = Less Crowded (below 50%)</span> · <span style="color:#FACC15">● Yellow = Crowded (50–80%)</span> · <span style="color:#DC2626">● Red = Full (above 80%)</span></div>
     </div>
     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
@@ -1135,8 +1135,31 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         });
       }
 
+      var crowdBranchIdx = 0;
+      function renderCrowd() {
+        var branches = DISTRICTS[activeDistrict].branches;
+        if (crowdBranchIdx >= branches.length) crowdBranchIdx = 0;
+        var sel = document.getElementById('crowdBranch');
+        if (sel) {
+          sel.innerHTML = branches.map(function(b,i){return '<option value="'+i+'"'+(i===crowdBranchIdx?' selected':'')+'>'+b.name+'</option>';}).join('');
+          sel.style.display = branches.length > 1 ? '' : 'none';
+          sel.onchange = function(){ crowdBranchIdx = parseInt(sel.value,10); renderCrowd(); };
+        }
+        var pcts = [40,55,35,62,48,70,44,58];
+        var pct = pcts[crowdBranchIdx % pcts.length];
+        var label = pct < 50 ? 'Comfortable' : pct <= 80 ? 'Crowded' : 'Full';
+        var color = pct < 50 ? '#4ADE80' : pct <= 80 ? '#FACC15' : '#DC2626';
+        var title = branches.length > 1 ? activeDistrict + ' - ' + branches[crowdBranchIdx].name + ' Studio' : activeDistrict + ' Studio';
+        var t = document.getElementById('crowdTitle');
+        if (t) { t.textContent = title + ' · ' + pct + '% · ' + label; t.style.color = color; }
+        var bar = document.getElementById('crowdBar');
+        if (bar) { bar.style.width = pct + '%'; bar.style.background = 'linear-gradient(90deg,' + color + ',#D4AF6A)'; }
+        var top = document.getElementById('crowdTop');
+        if (top) { top.textContent = '● ' + pct + '% Crowd'; top.style.color = color; top.style.borderColor = color; }
+      }
       function renderStudioSection() {
         var data = DISTRICTS[activeDistrict];
+        renderCrowd();
         var badge = document.getElementById('studioRatingBadge');
         if (badge) badge.textContent = data.rating;
         var socialBox = document.getElementById('studioSocialLinks');
@@ -1202,7 +1225,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
 
       document.querySelectorAll('.district-btn, .studio-district-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activeDistrict = btn.getAttribute('data-district');
+          activeDistrict = btn.getAttribute('data-district'); crowdBranchIdx = 0;
           updateDistrictButtons();
           renderStudioSection();
           var sel = document.getElementById('bookingDistrictSelect');
