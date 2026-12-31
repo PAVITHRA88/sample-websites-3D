@@ -1456,7 +1456,7 @@ function head(k,t){return '<div style="font-size:11px;letter-spacing:.28em;color
 var BR={Chennai:['Anna Nagar West','Washermenpet','Ashok Nagar','Gandhi Nagar','Virugambakkam','Gerugambakkam','Ambattur','Sholinganallur'],Trichy:['Thillai Nagar','Kattur','Puthur','Jaya Nagar Extension'],Coimbatore:['Saibaba Colony','Hopes','Vadavalli','RS Puram'],Karur:['Bharathi Nagar']};
 function route(){
  var h=location.hash||'#/'; var rv=document.getElementById('roleView'),rc=document.getElementById('roleContent');
- var mains=document.querySelectorAll('main > section:not(#roleView)');
+ var mains=document.querySelectorAll('main > *:not(#roleView)');
  if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';document.querySelectorAll('#memberLogin,#smartFeatures,#easyStart,footer').forEach(function(x){x.style.display=''});mains.forEach(function(x){if(x.id!=='pollSection')x.style.display=''});return;}
  mains.forEach(function(x){x.style.display='none'});document.querySelectorAll('#memberLogin,#smartFeatures,#easyStart,footer').forEach(function(x){x.style.display='none'});rv.style.display='block';window.scrollTo(0,0);
  var parts=h.slice(2).split('/');var role=parts[0],name=decodeURIComponent(parts[1]||'');
