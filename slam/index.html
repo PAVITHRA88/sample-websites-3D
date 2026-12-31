@@ -1452,7 +1452,7 @@ setInterval(function(){var d=document.getElementById('crowdDistrict');var wa=doc
 <script>(function(){
 function card(t,b){return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:18px;padding:20px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">'+t+'</div><div style="font-size:22px;font-weight:700;margin-top:8px">'+b+'</div></div>';}
 function grid(cards){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px">'+cards.join('')+'</div>';}
-function head(k,t){return '<div style="font-size:11px;letter-spacing:.28em;color:#D4AF6A">'+k+'</div><h2 class="font-serif-display" style="font-size:42px;color:#fff;margin-top:8px">'+t+'</h2><a href="#/" style="color:#D4AF6A;font-size:13px">← Back to Home</a> <button class="goal-btn" style="margin-left:14px" onclick="window.__slamAuth=null;location.hash='#/';">Logout</button>';}
+function head(k,t){return '<div style="font-size:11px;letter-spacing:.28em;color:#D4AF6A">'+k+'</div><h2 class="font-serif-display" style="font-size:42px;color:#fff;margin-top:8px">'+t+'</h2><a href="#/" style="color:#D4AF6A;font-size:13px">← Back to Home</a> <button class="goal-btn" style="margin-left:14px" onclick="window.__slamAuth=null;location.hash=\'#/\';">Logout</button>';}
 var BR={Chennai:['Anna Nagar West','Washermenpet','Ashok Nagar','Gandhi Nagar','Virugambakkam','Gerugambakkam','Ambattur','Sholinganallur'],Trichy:['Thillai Nagar','Kattur','Puthur','Jaya Nagar Extension'],Coimbatore:['Saibaba Colony','Hopes','Vadavalli','RS Puram'],Karur:['Bharathi Nagar']};
 function route(){
  var h=location.hash||'#/'; var rv=document.getElementById('roleView'),rc=document.getElementById('roleContent');
