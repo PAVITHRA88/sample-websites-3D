@@ -253,7 +253,7 @@
       </nav>
       <div class="flex flex-wrap items-center gap-2">
         
-        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]" id="crowdTop">● 40% Crowd</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
+        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]" id="crowdTop">Crowd Check 👇</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         
       </div>
     </div>
@@ -1119,7 +1119,7 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
         var bar = document.getElementById('crowdBar');
         if (bar) { bar.style.width = pct + '%'; bar.style.background = 'linear-gradient(90deg,' + color + ',#D4AF6A)'; }
         var top = document.getElementById('crowdTop');
-        if (top) { top.innerHTML = label + ' · ' + pct + '% <span style="display:inline-block;animation:tapBounce 1s infinite">👇</span>'; top.style.color = color; top.style.borderColor = color; }
+        if (top) { top.innerHTML = 'Crowd Check <span style="display:inline-block;animation:tapBounce 1s infinite">👇</span>'; top.style.color='#D4AF6A'; top.style.borderColor='#D4AF6A'; top.style.color = color; top.style.borderColor = color; }
       }
       function renderStudioSection() {
         var data = DISTRICTS[activeDistrict];
