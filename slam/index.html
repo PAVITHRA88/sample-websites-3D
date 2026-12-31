@@ -495,7 +495,7 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px">
     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:20px;padding:24px;color:#fff">
       <div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">LIVE CROWD INDICATOR</div>
-      <div id="crowdTitle" style="font-size:20px;font-weight:700;margin-top:10px;color:#4ADE80">Chennai - Anna Nagar West Studio · 40% · Comfortable</div><select id="crowdBranch" aria-label="Select branch" style="margin-top:12px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:9999px;padding:8px 14px;font-size:13px;max-width:100%"></select>
+      <div id="crowdTitle" style="font-size:20px;font-weight:700;margin-top:10px;color:#4ADE80">Chennai - Anna Nagar West Studio · 40% · Comfortable</div><select id="crowdDistrict" aria-label="Select district" style="margin-top:12px;margin-right:8px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:9999px;padding:8px 14px;font-size:13px;max-width:100%"></select><select id="crowdBranch" aria-label="Select branch" style="margin-top:12px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:9999px;padding:8px 14px;font-size:13px;max-width:100%"></select>
       <div style="height:8px;background:rgba(255,255,255,.12);border-radius:9999px;margin-top:12px"><div id="crowdBar" style="width:40%;height:8px;border-radius:9999px;background:linear-gradient(90deg,#4ADE80,#D4AF6A)"></div></div>
       <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:12px">Comfortable time to train. Members check crowd before leaving home — powered by fingerprint entry count. <i>Sample data</i></div><div style="font-size:13px;font-style:italic;margin-top:18px"><span style="color:#4ADE80">● Green = Less Crowded (below 50%)</span> · <span style="color:#FACC15">● Yellow = Crowded (50–80%)</span> · <span style="color:#DC2626">● Red = Full (above 80%)</span></div>
     </div>
@@ -1139,6 +1139,11 @@ function playRecording(){var b=document.getElementById('recordingBox'),v=documen
       function renderCrowd() {
         var branches = DISTRICTS[activeDistrict].branches;
         if (crowdBranchIdx >= branches.length) crowdBranchIdx = 0;
+        var dsel = document.getElementById('crowdDistrict');
+        if (dsel) {
+          dsel.innerHTML = Object.keys(DISTRICTS).map(function(d){return '<option value="'+d+'"'+(d===activeDistrict?' selected':'')+'>'+d+'</option>';}).join('');
+          dsel.onchange = function(){ activeDistrict = dsel.value; crowdBranchIdx = 0; updateDistrictButtons(); renderStudioSection(); var bs=document.getElementById('bookingDistrictSelect'); if(bs) bs.value=activeDistrict; };
+        }
         var sel = document.getElementById('crowdBranch');
         if (sel) {
           sel.innerHTML = branches.map(function(b,i){return '<option value="'+i+'"'+(i===crowdBranchIdx?' selected':'')+'>'+b.name+'</option>';}).join('');
