@@ -1450,9 +1450,17 @@ var BR={Chennai:['Anna Nagar West','Washermenpet','Ashok Nagar','Gandhi Nagar','
 function route(){
  var h=location.hash||'#/'; var rv=document.getElementById('roleView'),rc=document.getElementById('roleContent');
  var mains=document.querySelectorAll('main > section:not(#roleView)');
- if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';mains.forEach(function(x){if(x.id!=='pollSection')x.style.display=''});return;}
- mains.forEach(function(x){x.style.display='none'});rv.style.display='block';window.scrollTo(0,0);
+ if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';document.querySelectorAll('#memberLogin,#smartFeatures,#easyStart,footer').forEach(function(x){x.style.display=''});mains.forEach(function(x){if(x.id!=='pollSection')x.style.display=''});return;}
+ mains.forEach(function(x){x.style.display='none'});document.querySelectorAll('#memberLogin,#smartFeatures,#easyStart,footer').forEach(function(x){x.style.display='none'});rv.style.display='block';window.scrollTo(0,0);
  var parts=h.slice(2).split('/');var role=parts[0],name=decodeURIComponent(parts[1]||'');
+ var CREDS={member:['member','member123'],branch:['branch','branch123'],district:['district','district123'],hq:['hq','hq123']};
+ if(CREDS[role]&&sessionStorage.getItem('slamAuth_'+role)!=='1'){
+   rc.innerHTML=head(role.toUpperCase()+' LOGIN','Login')+'<div style="max-width:420px;margin-top:24px;display:flex;flex-direction:column;gap:12px"><input id="roleUser" placeholder="Username" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><input id="rolePass" type="password" placeholder="Password" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><button id="roleLoginBtn" class="goal-btn" style="background:#D4AF6A;color:#0A0A0C;font-weight:700">Login</button><div id="roleErr" style="color:#F87171;font-size:13px"></div></div>';
+   document.getElementById('roleLoginBtn').onclick=function(){var u=document.getElementById('roleUser').value.trim(),pw=document.getElementById('rolePass').value;
+     if(u===CREDS[role][0]&&pw===CREDS[role][1]){sessionStorage.setItem('slamAuth_'+role,'1');route();}
+     else document.getElementById('roleErr').textContent='Wrong username or password';};
+   return;
+ }
  if(role==='member'){rc.innerHTML=head('MEMBER AREA','Welcome back 👋')+grid([card('MEMBERSHIP','24 days left'),card('ATTENDANCE STREAK','🔥 5 days'),card('PT SESSIONS','6 / 12'),card('NEXT CLASS','Zumba · 6 PM')])+'<div style="margin-top:22px;color:#fff"><button class="goal-btn" onclick="this.textContent=\'✓ Seat Booked\'">Book a Class</button> <button class="goal-btn" onclick="location.hash=\'#memberLogin\';location.reload()">24-hr Workout Recording</button></div><textarea placeholder="Complaint box — direct to admin" style="width:100%;margin-top:18px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:14px"></textarea>';}
  else if(role==='branch'){rc.innerHTML=head('BRANCH ADMIN',name+' Branch')+grid([card('TODAY CHECK-INS','142'),card('CROWD NOW','40% · 🟢 Free'),card('RENEWALS DUE','8 members'),card('ABSENT 7+ DAYS','5 members')])+'<div style="margin-top:22px;color:#fff"><button class="goal-btn" onclick="this.textContent=\'✓ Crowd Updated\'">Crowd Override</button> <button class="goal-btn">View Complaints (3)</button></div>';}
  else if(role==='district'){var bs=BR[name]||[];rc.innerHTML=head('DISTRICT HEAD',name+' District')+grid([card('BRANCHES',bs.length),card('ACTIVE MEMBERS',(bs.length*850)+'+'),card('TODAY CHECK-INS',bs.length*120),card('RENEWALS DUE',bs.length*8)])+'<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">'+bs.map(function(b){return '<a class="goal-btn" style="text-decoration:none" href="#/branch/'+encodeURIComponent(b)+'">'+b+' →</a>'}).join('')+'</div>';}
