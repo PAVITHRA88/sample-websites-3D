@@ -253,7 +253,7 @@
       </nav>
       <div class="flex flex-wrap items-center gap-2">
         
-        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]" id="crowdTop">Crowd Check 👇</a><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
+        <button id="langToggle" type="button" style="white-space:nowrap;background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer">EN | தமிழ்</button><a id="pollFire" href="#pollSection" style="display:none;white-space:nowrap" class="rounded-full border border-[#DC2626]/70 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F87171]">🔥 On Poll</a><a href="#smartFeatures" style="white-space:nowrap" class="rounded-full border border-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A]" id="crowdTop">Crowd Check 👇</a><select id="roleMenu" aria-label="Select role view" style="background:transparent;border:1px solid rgba(212,175,106,.6);color:#D4AF6A;border-radius:9999px;padding:8px 12px;font-size:11px;font-weight:600;cursor:pointer"><option value="#/" style="color:#000">👁 Public</option><option value="#/member" style="color:#000">🏋️ Member</option><option value="#/branch/Ambattur" style="color:#000">🏢 Branch Admin</option><option value="#/district/Chennai" style="color:#000">🗺 District Head</option><option value="#/hq" style="color:#000">👑 HQ</option></select><a href="#memberLogin" class="rounded-full border border-[#D4AF6A] px-4 sm:px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#0A0A0C] transition-colors">Login</a>
         
       </div>
     </div>
@@ -1460,6 +1460,6 @@ function route(){
 }
 window.addEventListener('hashchange',route);route();
 })();</script>
-</body>
+<script>document.getElementById('roleMenu').addEventListener('change',function(){location.hash=this.value;});</script></body>
 </html>
 
