@@ -571,7 +571,7 @@
       </div>
     </section>
 
-  </main>
+  <section id="roleView" style="display:none;background:#070709;min-height:70vh;padding:48px 16px"><div class="mx-auto max-w-5xl" id="roleContent"></div></section></main>
 
 <section id="memberLogin" class="relative z-10 py-16 px-4" style="background:linear-gradient(180deg,#070709,#0E0E12)">
  <div class="mx-auto max-w-5xl">
@@ -1440,6 +1440,25 @@ nodes.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;if(!orig.has(n))
 if(ta&&dict[t])n.nodeValue=n.nodeValue.replace(t,dict[t]);else if(!ta)n.nodeValue=orig.get(n);});}
 if(lt)lt.addEventListener('click',function(){ta=!ta;applyLang();});
 setInterval(function(){var d=document.getElementById('crowdDistrict');var wa=document.getElementById('waFloat');if(d&&wa)wa.href='https://wa.me/918428182828?text='+encodeURIComponent('Hi SLAM '+d.value+', I want to book a free trial!');},1500);
+})();</script>
+
+<script>(function(){
+function card(t,b){return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(212,175,106,.35);border-radius:18px;padding:20px;color:#fff"><div style="font-size:11px;letter-spacing:.2em;color:#D4AF6A">'+t+'</div><div style="font-size:22px;font-weight:700;margin-top:8px">'+b+'</div></div>';}
+function grid(cards){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px">'+cards.join('')+'</div>';}
+function head(k,t){return '<div style="font-size:11px;letter-spacing:.28em;color:#D4AF6A">'+k+'</div><h2 class="font-serif-display" style="font-size:42px;color:#fff;margin-top:8px">'+t+'</h2><a href="#/" style="color:#D4AF6A;font-size:13px">← Back to Home</a>';}
+var BR={Chennai:['Anna Nagar West','Washermenpet','Ashok Nagar','Gandhi Nagar','Virugambakkam','Gerugambakkam','Ambattur','Sholinganallur'],Trichy:['Thillai Nagar','Kattur','Puthur','Jaya Nagar Extension'],Coimbatore:['Saibaba Colony','Hopes','Vadavalli','RS Puram'],Karur:['Bharathi Nagar']};
+function route(){
+ var h=location.hash||'#/'; var rv=document.getElementById('roleView'),rc=document.getElementById('roleContent');
+ var mains=document.querySelectorAll('main > section:not(#roleView)');
+ if(h==='#/'||h==='#'||h.indexOf('#/')!==0){rv.style.display='none';mains.forEach(function(x){x.style.display=''});return;}
+ mains.forEach(function(x){x.style.display='none'});rv.style.display='block';window.scrollTo(0,0);
+ var parts=h.slice(2).split('/');var role=parts[0],name=decodeURIComponent(parts[1]||'');
+ if(role==='member'){rc.innerHTML=head('MEMBER AREA','Welcome back 👋')+grid([card('MEMBERSHIP','24 days left'),card('ATTENDANCE STREAK','🔥 5 days'),card('PT SESSIONS','6 / 12'),card('NEXT CLASS','Zumba · 6 PM')])+'<div style="margin-top:22px;color:#fff"><button class="goal-btn" onclick="this.textContent=\'✓ Seat Booked\'">Book a Class</button> <button class="goal-btn" onclick="location.hash=\'#memberLogin\';location.reload()">24-hr Workout Recording</button></div><textarea placeholder="Complaint box — direct to admin" style="width:100%;margin-top:18px;background:#141416;color:#fff;border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:14px"></textarea>';}
+ else if(role==='branch'){rc.innerHTML=head('BRANCH ADMIN',name+' Branch')+grid([card('TODAY CHECK-INS','142'),card('CROWD NOW','40% · 🟢 Free'),card('RENEWALS DUE','8 members'),card('ABSENT 7+ DAYS','5 members')])+'<div style="margin-top:22px;color:#fff"><button class="goal-btn" onclick="this.textContent=\'✓ Crowd Updated\'">Crowd Override</button> <button class="goal-btn">View Complaints (3)</button></div>';}
+ else if(role==='district'){var bs=BR[name]||[];rc.innerHTML=head('DISTRICT HEAD',name+' District')+grid([card('BRANCHES',bs.length),card('ACTIVE MEMBERS',(bs.length*850)+'+'),card('TODAY CHECK-INS',bs.length*120),card('RENEWALS DUE',bs.length*8)])+'<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">'+bs.map(function(b){return '<a class="goal-btn" style="text-decoration:none" href="#/branch/'+encodeURIComponent(b)+'">'+b+' →</a>'}).join('')+'</div>';}
+ else if(role==='hq'){rc.innerHTML=head('OVERALL HEAD · HQ','Tamil Nadu Overview')+grid([card('DISTRICTS','4'),card('STUDIOS','25+'),card('ACTIVE MEMBERS','15,000+'),card('AVG RATING','4.9 ★')])+'<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">'+Object.keys(BR).map(function(d){return '<a class="goal-btn" style="text-decoration:none" href="#/district/'+d+'">'+d+' →</a>'}).join('')+'</div>';}
+}
+window.addEventListener('hashchange',route);route();
 })();</script>
 </body>
 </html>
