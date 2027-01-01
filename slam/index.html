@@ -200,6 +200,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent-g
 #waFloat{box-shadow:0 12px 32px rgba(37,211,102,.38)!important}
 ::-webkit-scrollbar-track{background:#080808}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#D4AF37,#5E4A18);border-radius:9999px}
 </style>
+<style id="slam-appeal">
+#roleContent h2{background:linear-gradient(90deg,#fff,#F3DC8A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#roleContent>div>div{border-radius:20px}
+.goal-btn{background:linear-gradient(135deg,#F3DC8A,#D4AF37 55%,#B88B1E)!important;color:#111!important;box-shadow:0 8px 24px rgba(212,175,55,.3)}
+.goal-btn:disabled{background:#333!important;color:#888!important;box-shadow:none}
+#roleView{background:radial-gradient(circle at 20% 0%,rgba(212,175,55,.12),transparent 40%),radial-gradient(circle at 90% 20%,rgba(220,38,38,.08),transparent 35%),#070709!important}
+h1,h2{letter-spacing:-.02em}
+section{position:relative}
+</style>
 </head>
 <body class="antialiased selection:bg-[#D4AF6A] selection:text-[#0A0A0C]">
   <!-- ==================== 1. INTRO OVERLAY ==================== -->
@@ -1481,8 +1490,8 @@ function route(){
  var parts=h.slice(2).split('/');var role=parts[0],name=decodeURIComponent(parts[1]||'');
  var CREDS={member:['member','member123'],branch:['branch','branch123'],district:['district','district123'],hq:['hq','hq123']};
  if(CREDS[role]&&window.__slamAuth!==role){
-   rc.innerHTML=head(role.toUpperCase()+' LOGIN','Login').replace('id="roleLogout"','id="roleLogout" style="display:none"')+'<div style="max-width:420px;margin-top:24px;display:flex;flex-direction:column;gap:12px"><input id="roleUser" placeholder="Username" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><input id="rolePass" type="password" placeholder="Password" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><button id="roleLoginBtn" class="goal-btn" style="background:#D4AF6A;color:#0A0A0C;font-weight:700">Login</button><div id="roleErr" style="color:#F87171;font-size:13px"></div></div>';
-   document.getElementById('roleLoginBtn').onclick=function(){var u=document.getElementById('roleUser').value.trim(),pw=document.getElementById('rolePass').value;
+   rc.innerHTML=head(role.toUpperCase()+' LOGIN','Login').replace('id="roleLogout"','id="roleLogout" style="display:none"')+'<div style="max-width:420px;margin-top:24px;display:flex;flex-direction:column;gap:12px"><input id="roleUser" placeholder="Username" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><input id="rolePass" type="password" placeholder="Password" style="background:#141416;color:#fff;border:1px solid rgba(212,175,106,.5);border-radius:14px;padding:14px"><button id="roleLoginBtn" class="goal-btn" style="background:#D4AF6A;color:#0A0A0C;font-weight:700">Login</button><div style="font-style:italic;color:rgba(255,255,255,.55);font-size:13px">Demo purpose: <span id="demoCred"></span></div><div id="roleErr" style="color:#F87171;font-size:13px"></div></div>';
+   var dc=document.getElementById('demoCred');if(dc)dc.textContent=role+' / '+role+'123';document.getElementById('roleLoginBtn').onclick=function(){var u=document.getElementById('roleUser').value.trim(),pw=document.getElementById('rolePass').value;
      if(u===CREDS[role][0]&&pw===CREDS[role][1]){window.__slamAuth=role;route();}
      else document.getElementById('roleErr').textContent='Wrong username or password';};
    return;
